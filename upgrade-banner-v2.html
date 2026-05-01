@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upgrade Banner</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #F3F4F6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .banner-wrap { width: 100%; max-width: 100%; }
+
+    .banner {
+      border-radius: 18px;
+      padding: clamp(20px, 3vw, 32px) clamp(20px, 4vw, 40px);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #4F5EF7 0%, #7C4FF7 50%, #4FB3F7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(16px, 3vw, 32px);
+      flex-wrap: wrap;
+    }
+
+    .shine {
+      position: absolute;
+      top: -50%; left: -5%;
+      width: 40%; height: 200%;
+      background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,0.13) 50%, rgba(235,240,255,0.20) 56%, rgba(210,220,255,0.10) 65%, transparent 78%);
+      transform: skewX(-12deg);
+      pointer-events: none;
+    }
+
+    .silver-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), rgba(220,228,255,0.7), rgba(255,255,255,0.55), transparent);
+    }
+
+    .silver-bottom {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), rgba(210,220,255,0.5), rgba(255,255,255,0.35), transparent);
+    }
+
+    .star { position: absolute; border-radius: 50%; background: rgba(210,218,255,0.55); }
+
+    /* Left: badge + text */
+    .banner-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+      flex: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(210,218,255,0.18);
+      border: 0.5px solid rgba(210,218,255,0.45);
+      border-radius: 20px;
+      padding: 3px 10px;
+      margin-bottom: 4px;
+      width: fit-content;
+    }
+
+    .badge-dot { width: 5px; height: 5px; border-radius: 50%; background: #C8D5FF; }
+
+    .badge-text {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #DCE5FF;
+    }
+
+    .banner-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      letter-spacing: -0.3px;
+    }
+
+    .banner-title em {
+      font-style: normal;
+      color: #C8D5FF;
+    }
+
+    .banner-sub {
+      font-size: 11.5px;
+      color: rgba(210,220,255,0.85);
+      line-height: 1.4;
+    }
+
+    /* Right: button */
+    .banner-right {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .btn-upgrade {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,0.15);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.45);
+      border-radius: 10px;
+      padding: 9px 22px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 2px 8px rgba(79,94,247,0.2);
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-upgrade:hover {
+      background: rgba(255,255,255,0.22);
+      border-color: rgba(255,255,255,0.65);
+      transform: translateY(-1px);
+    }
+
+    .btn-upgrade:active { transform: scale(0.97); }
+  </style>
+</head>
+<body>
+
+  <div class="banner-wrap">
+    <div class="banner">
+      <div class="shine"></div>
+      <div class="silver-top"></div>
+      <div class="silver-bottom"></div>
+      <div class="star" style="width:4px;height:4px;top:20%;right:22%;"></div>
+      <div class="star" style="width:3px;height:3px;top:65%;right:35%;opacity:0.6;"></div>
+      <div class="star" style="width:3px;height:3px;top:25%;right:48%;opacity:0.4;"></div>
+
+      <div class="banner-left">
+        <p class="banner-title">Your experience deserves <em style="font-style: italic; color: #C8D5FF; font-weight: 400;">more than a template.</em></p>
+        <p class="banner-sub">Unlock precision tailoring for every role that matters — and every one that should.</p>
+      </div>
+
+      <div class="banner-right">
+        <button class="btn-upgrade">Upgrade now →</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
